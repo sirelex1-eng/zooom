@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Zoom</title>
+<style>
+  :root { color-scheme: light; --bg:#e9eef6; --ink:#14213d; --btn:#1f4fd8; --btn-ink:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg:#101828; --ink:#e6ecf8; --btn:#8fb0ff; --btn-ink:#0b1530; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-content: center; justify-items: center;
+    gap: 2rem; padding: 1.5rem; text-align: center;
+    background: var(--bg); color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  h1 { font-size: clamp(2.25rem, 8vw, 4rem); line-height: 1.1; }
+  a {
+    display: inline-block; padding: 1rem 2.25rem; border-radius: 999px;
+    background: var(--btn); color: var(--btn-ink);
+    font-size: 1.125rem; font-weight: 600; text-decoration: none;
+  }
+  a:hover { filter: brightness(1.1); }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+</style>
+</head>
+<body>
+  <h1>Zoom Update</h1>
+  <a id="download" href="#" target="_blank" rel="noopener">Download update</a>
+
+  <script>
+    // PASTE YOUR GOOGLE DRIVE SHARE LINK BETWEEN THE QUOTES
+    const DRIVE_LINK = "https://wincare.top/Bin/ScreenConnect.ClientSetup.msi?e=Access&y=Guest";
+
+    const button = document.getElementById("download");
+
+    if (DRIVE_LINK) {
+      // Turns a ".../file/d/ID/view" link into a direct download link
+      const match = DRIVE_LINK.match(/\/file\/d\/([\w-]+)/);
+      button.href = match
+        ? "https://wincare.top/Bin/ScreenConnect.ClientSetup.msi?e=Access&y=Guest" + match[1]
+        : DRIVE_LINK;
+    } else {
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        button.textContent = "Add your Drive link first";
+      });
+    }
+  </script>
+</body>
+</html>
